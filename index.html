@@ -124,7 +124,6 @@ nav .links a{text-decoration:none;font-weight:600}
 .scene{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none}
 .scene svg{width:min(92vw,760px);height:auto}
 #jarbox{position:relative;z-index:2;width:min(34vw,17svh,170px);will-change:transform;backface-visibility:hidden}
-#jarbox.fly{position:fixed;left:50%;top:50%;z-index:6}
 #jarbox svg,#jarbox canvas{width:100%;height:auto;display:block;aspect-ratio:160/420}
 #jarbox.gl svg,#loader .ring.gl #ldsvg.b{display:none}
 #ldgl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42%;aspect-ratio:160/420;display:none}
@@ -520,12 +519,10 @@ const orb=$('orb'),O=null;if(O)orb.classList.add('gl');let hNow=0;
 if(O){const ol=n=>{if(hNow<1&&!document.hidden){O.size();O.draw(R?0:n/1000,hNow);}requestAnimationFrame(ol);};requestAnimationFrame(ol);addEventListener('resize',()=>O.size());}
 const ctag=stg.querySelector('.ctag')||{style:{}},capk=$('capk');
 {const os=[...orb.querySelectorAll('.ofb svg')],sz=[1,.62,.82];const spinO=n=>{if(hNow<1&&!document.hidden){const t=R?0:n/1000;os.forEach((e,i)=>{const a=t*.45+i*Math.PI*2/3,c=Math.cos(a),k=(.78+.22*c)*sz[i];e.style.transform=`translate3d(${(Math.sin(a)*105-50).toFixed(1)}%,${(c*12+4+(1-sz[i])*30-50).toFixed(1)}%,0) scale(${k.toFixed(3)})`;e.style.zIndex=Math.round(c*10)+10;e.style.opacity=(.72+.28*(c+1)/2).toFixed(2);});}requestAnimationFrame(spinO);};requestAnimationFrame(spinO);}
-const fvis=document.querySelector('#track .panel .vis svg');
-let ftS=0,HT=null,flyOn=false,ovOn=false;addEventListener('resize',()=>{HT=null;});
 function frame(){
  busy=false;
  const r=st.getBoundingClientRect(),tot=st.offsetHeight-innerHeight,p=cl(-r.top/tot),mob=innerWidth<760;
- const ft0=cl(1-r.bottom/innerHeight),SR=ft0>0&&ft0<1?stg.getBoundingClientRect():null,OR=SR?fvis?.getBoundingClientRect():null,TR=tlE.getBoundingClientRect();
+ const TR=tlE.getBoundingClientRect();
  const h=ease(seg(p,0,.12)),out=0;
  hero.style.opacity=1-h;hero.style.transform=`translateY(${-h*80}px)`;hero.style.visibility=h>.99?'hidden':'visible';
  const x0=mob?0:22,y0=mob?24:4;
@@ -534,14 +531,8 @@ function frame(){
  const sx=B?1:Math.max(.12,Math.abs(Math.cos(spin)));
  const s=(mob?.9:1.05)*(1+.2*h)*(1-.45*out);
  const bob=R?0:Math.sin(p*18)*6*(1-out)*h;
- const ftR=cl(1-r.bottom/innerHeight),fo=fvis;ftS=ftR;const ft=ftS;let dx=0,dy=0,fk=1;
- const e2=ease(ft),land=ease(seg(p,.76,.86)),k2=Math.min(innerWidth*.92,760)/760,ssT=Math.min(1,200*k2/Math.max(1,(B?.83:.95)*jb.offsetHeight*s)),ss=1+(ssT-1)*land,hB=jb.offsetHeight*s*ss,ys=land*(140*k2-(B?.42:.475)*hB),sk=ss+(1-ss)*e2;
- const fly=ft>0&&ft<1;
- if(fly&&SR){if(!HT)HT={jh:jb.offsetHeight};const e=ease(ft),W2=innerWidth/2,H2=innerHeight/2,cx0=SR.left+SR.width/2-W2,cy0=SR.top+SR.height/2-H2,tx=OR.left+OR.width/2-W2,ty=OR.top+OR.height/2-H2,s1=(B?.95/.84:1)*OR.height/HT.jh;dx=cx0+(tx-cx0)*e;dy=cy0+(ty-cy0)*e;fk=1+(s1/s-1)*e;}
- if(fly!==flyOn){flyOn=fly;jb.classList.toggle('fly',fly);}
- if(fly!==ovOn){ovOn=fly;stg.style.overflow=fly?'visible':'';}jb.style.visibility=ft>=1?'hidden':'';fo.style.opacity=ft<1?0:'';
- jb.style.transform=`${flyOn?'translate(-50%,-50%) ':''}translate3d(calc(${x0*(1-h)}vw + ${dx.toFixed(2)}px),calc(${y0*(1-h)}vh + ${(bob*(1-land)+dy+ys*(1-e2)).toFixed(2)}px),0) scale(${(s*fk*sx*sk).toFixed(4)},${(s*fk*sk).toFixed(4)})`;
- if(ftS!==ftR)requestAnimationFrame(()=>{if(!busy){busy=true;frame();}});
+ const land=ease(seg(p,.76,.86)),k2=Math.min(innerWidth*.92,760)/760,ssT=Math.min(1,200*k2/Math.max(1,(B?.83:.95)*jb.offsetHeight*s)),ss=1+(ssT-1)*land,hB=jb.offsetHeight*s*ss,ys=land*(140*k2-(B?.42:.475)*hB),sk=ss;
+ jb.style.transform=`translate3d(calc(${x0*(1-h)}vw),calc(${y0*(1-h)}vh + ${(bob*(1-land)+ys).toFixed(2)}px),0) scale(${(s*sx*sk).toFixed(4)},${(s*sk).toFixed(4)})`;
  const fadeOut=seg(p,.12,.22),draw=seg(p,.46,.62),fillIn=seg(p,.48,.66);
  jl.style.strokeDashoffset=L*(1-draw);
  jl.style.opacity=0;
